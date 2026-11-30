@@ -19,6 +19,8 @@
     --surface-higher: #2f2f33;
     --border-strong: #ffffff0f; */
     --border-color: #595960;
+    --border-hairline: color-mix(in oklab, white 10%, transparent);
+    --highlight-top: color-mix(in oklab, white 8%, transparent);
     --link: #0099ff;
     --link-hover: #004e9c;
     /* --focus: #047de7; */
@@ -30,9 +32,25 @@
     --selection-bg: color-mix(in oklab, var(--selection) 30%, var(--background));
 }
 
-@media (prefers-color-scheme: dark) { 
+@media (prefers-color-scheme: light) {
     :root {
-        /* x */
+        --background: #fafafa;
+        --background-light: #f0f0f2;
+        --muted: #a1a1aa;
+        --text-main: #18181b;
+        --text-muted: #52525b;
+        --border-color: #d4d4d8;
+        --border-hairline: color-mix(in oklab, black 8%, transparent);
+        --highlight-top: color-mix(in oklab, white 80%, transparent);
+        --toast-shadow: 0 8px 24px -4px color-mix(in oklab, black 12%, transparent);
+        --link: #0077cc;
+        --link-hover: #005599;
+
+        --success: #16a34a;
+        --success-border: #15803d;
+
+        --selection: #0077cc;
+        --selection-bg: color-mix(in oklab, var(--selection) 18%, var(--background));
     }
 }
 
@@ -46,7 +64,6 @@
     background-color: var(--selection-bg);
     color: var(--selection);
 }
-
 
 html, body {
     height: 100%;
@@ -107,6 +124,7 @@ h1 {
 
 p {
     line-height: 1.6;
+    text-wrap: pretty;
 }
 
 .link {
@@ -150,8 +168,15 @@ button.link {
 
 .toast {
     min-width: 5rem;
-    background-color: var(--background-light);
-    color: var(--text);
+    background-color: color-mix(in oklab, var(--background-light) 80%, transparent);
+    backdrop-filter: blur(12px) saturate(150%);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    border: 1px solid var(--border-hairline);
+    box-shadow:
+        inset 0 1px 0 0 var(--highlight-top),
+        var(--toast-shadow);
+
+    color: var(--text-main);
     text-align: center;
     border-radius: 0.75rem;
     padding: 0.65rem 1rem;
@@ -168,6 +193,14 @@ button.link {
 
     transition: opacity 0.3s ease, transform 0.3s ease;
 }
+
+@supports (corner-shape: squircle) {
+    .toast {
+        border-radius: 1.35rem;
+        corner-shape: squircle;
+    }
+}
+
 
 .toast.show {
     opacity: 1;
@@ -198,6 +231,7 @@ footer {
     margin-bottom: 1.2rem;
     justify-content: left;
     width: 100%;
+    font-variant-numeric: tabular-nums;
 }
 
 .links {
@@ -206,7 +240,7 @@ footer {
     width: 100%;
     padding-top: 1.2rem;
     margin-bottom: 3rem;
-    border-top: 1px solid var(--border-color);
+    border-top: 1px solid var(--border-hairline);
 }
 
 .footer-links {
@@ -229,15 +263,27 @@ footer {
 
     background: var(--background-light);
     border: 1px dashed var(--border-color);
+    box-shadow: inset 0 1px 0 0 var(--highlight-top);
     border-radius: 0.4rem;
 
     cursor: pointer;
     outline: none;
     text-decoration: none;
 
-    transition-property: color, border-color, background-color;
+    transition-property: color, border-color, background-color, transform;
     transition-duration: 100ms;
     transition-timing-function: ease-out;
+}
+
+@supports (corner-shape: squircle) {
+    .copy-tag {
+        border-radius: 0.7rem;
+        corner-shape: squircle;
+    }
+}
+
+.copy-tag:active {
+    transform: scale(0.98);
 }
 
 .copy-tag:hover, .copy-tag:focus {
